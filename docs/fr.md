@@ -1,21 +1,24 @@
 # Eurostar
 
-Intégration Eurostar pour Gladys Assistant.
+Prochains départs Eurostar d'après l'horaire ouvert officiel (cloud). Les heures sont celles de l'horaire : les données ouvertes n'indiquent pas les retards.
 
 ## Installation
 
-1. Dans Gladys, ouvrez **Intégrations**, puis le store des intégrations externes.
+1. Dans Gladys, ouvrez **Intégrations**, puis la boutique des intégrations externes.
 2. Cherchez **Eurostar** et cliquez sur **Installer**.
-3. Attendez que le conteneur démarre : l'intégration apparaît dans la liste.
+3. Attendez le démarrage du conteneur : l'intégration apparaît dans la liste.
 
 ## Configuration
 
-Ouvrez l'onglet **Configuration** de l'intégration et remplissez les champs demandés. Chaque champ est expliqué directement à l'écran. Enregistrez : l'intégration se connecte et affiche son état.
+Ouvrez l'onglet **Configuration**. Choisissez la **gare de départ** et, si vous voulez, la **gare d'arrivée** (un nom de gare ou de ville : Paris-Nord, Londres, Bruxelles...). Laissez l'arrivée vide pour suivre tous les trains au départ de la gare. **Alerte de départ** règle le délai du déclencheur de scène, **Intervalle de rafraîchissement** la fréquence de mise à jour. Le bouton **Tester les horaires** vérifie le téléchargement. L'horaire vient des données ouvertes d'Eurostar et reste en cache une journée.
 
 ## Utilisation
 
-Les appareils trouvés par l'intégration apparaissent dans Gladys. Vous pouvez les ajouter à vos tableaux de bord et les utiliser dans vos scènes.
+L'appareil **Eurostar next departure** (à ajouter depuis les appareils découverts) donne les minutes avant le prochain départ et un texte comme `17:31 · 9040 → Paris-Nord`. Les heures sont celles de l'horaire, à l'heure locale de chaque gare : le flux ouvert ne publie aucun retard, un train en retard n'est donc pas signalé.
 
-## Aide
+## Scènes et tableaux de bord
 
-Une question ou un problème ? Posez-la sur le [forum de la communauté Gladys](https://community.gladysassistant.com) ou ouvrez une issue sur le [dépôt GitHub](https://github.com/gboulvin/gladys-eurostar/issues).
+- **Déclencheur « Départ imminent »** : se produit une fois par train quand il part dans le délai configuré. Variables : train, origin, destination, departure_time, minutes.
+- **Action « Lire le prochain départ »** : sorties found, train, departure_time, minutes, pour le trajet configuré ou pour des gares choisies dans la scène.
+- **Action « Actualiser les horaires »** : retélécharge l'horaire.
+- **Widget « Prochains trains Eurostar »** : les quatre prochains départs avec les minutes restantes, et un bouton d'actualisation.
