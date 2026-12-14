@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-14
+
 ### Added
 
 - First version of the Eurostar integration, created from the Gladys JavaScript template.
@@ -21,4 +23,5 @@ the notes of the version's GitHub Release.
 
 - The template's demo devices, weather provider, scenes and widget.
 
-[Unreleased]: https://github.com/gboulvin/gladys-eurostar/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-eurostar/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-eurostar/releases/tag/v1.1.0
