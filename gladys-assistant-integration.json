@@ -3,79 +3,127 @@
   "type": "device",
   "name": "Eurostar",
   "description": {
-    "en": "Départs et retards Eurostar",
-    "fr": "Intégration Eurostar pour Gladys Assistant.",
-    "de": "Eurostar-Integration für Gladys Assistant.",
-    "es": "Integración de Eurostar para Gladys Assistant."
+    "en": "Next Eurostar departures from the official timetable",
+    "fr": "Prochains départs Eurostar d'après l'horaire officiel",
+    "de": "Nächste Eurostar-Abfahrten laut offiziellem Fahrplan",
+    "es": "Próximas salidas de Eurostar según el horario oficial"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-eurostar:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-eurostar/main/cover.png",
   "categories": ["transport"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Pick your stations: the integration reads the open Eurostar timetable (no account, no key). Times are the scheduled ones: the open data carries no delays.",
+        "fr": "Choisissez vos gares : l'intégration lit l'horaire ouvert d'Eurostar (pas de compte, pas de clé). Les heures sont celles de l'horaire : les données ouvertes n'indiquent pas les retards.",
+        "de": "Wählen Sie Ihre Bahnhöfe: Die Integration liest den offenen Eurostar-Fahrplan (kein Konto, kein Schlüssel). Es sind planmäßige Zeiten: die offenen Daten enthalten keine Verspätungen.",
+        "es": "Elija sus estaciones: la integración lee el horario abierto de Eurostar (sin cuenta ni clave). Son horas programadas: los datos abiertos no incluyen retrasos."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.eurostar.com/",
+          "label": {
+            "en": "Eurostar website",
+            "fr": "Site Eurostar",
+            "de": "Eurostar-Website",
+            "es": "Sitio de Eurostar"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "origin",
+      "type": "string",
+      "label": {
+        "en": "Departure station",
+        "fr": "Gare de départ",
+        "de": "Abfahrtsbahnhof",
+        "es": "Estación de salida"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
+      "description": {
+        "en": "Station name or city, e.g. Paris-Nord, London, Brussels.",
+        "fr": "Nom de gare ou ville, ex. Paris-Nord, Londres, Bruxelles.",
+        "de": "Bahnhofs- oder Stadtname, z. B. Paris-Nord, London, Brüssel.",
+        "es": "Nombre de estación o ciudad, p. ej. Paris-Nord, Londres, Bruselas."
+      },
+      "placeholder": {
+        "en": "e.g. Paris-Nord",
+        "fr": "ex. Paris-Nord",
+        "de": "z. B. Paris-Nord",
+        "es": "p. ej. Paris-Nord"
+      },
       "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "default": "Paris-Nord"
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "destination",
+      "type": "string",
+      "label": {
+        "en": "Arrival station",
+        "fr": "Gare d’arrivée",
+        "de": "Ankunftsbahnhof",
+        "es": "Estación de llegada"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
+      "description": {
+        "en": "Leave empty to follow every train leaving the departure station.",
+        "fr": "Laissez vide pour suivre tous les trains au départ de la gare.",
+        "de": "Leer lassen, um alle Züge ab dem Abfahrtsbahnhof zu verfolgen.",
+        "es": "Déjelo vacío para seguir todos los trenes que salen de la estación."
+      },
+      "placeholder": {
+        "en": "e.g. St-Pancras-International",
+        "fr": "ex. St-Pancras-International",
+        "de": "z. B. St-Pancras-International",
+        "es": "p. ej. St-Pancras-International"
+      },
       "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "default": "St-Pancras-International"
+    },
+    {
+      "key": "soon_minutes",
+      "type": "number",
+      "label": {
+        "en": "Departure alert (min)",
+        "fr": "Alerte de départ (min)",
+        "de": "Abfahrtswarnung (Min.)",
+        "es": "Aviso de salida (min)"
+      },
+      "description": {
+        "en": "The \"Departure soon\" scene trigger fires when the next train leaves within this many minutes.",
+        "fr": "Le déclencheur « Départ imminent » se produit quand le prochain train part dans ce nombre de minutes.",
+        "de": "Der Auslöser „Abfahrt bald“ wird ausgelöst, wenn der nächste Zug innerhalb dieser Minuten abfährt.",
+        "es": "El disparador «Salida inminente» se activa cuando el próximo tren sale dentro de estos minutos."
+      },
+      "required": false,
+      "default": 30,
+      "min": 1,
+      "max": 240
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the next departure is refreshed, in seconds (one minute minimum).",
+        "fr": "Fréquence de mise à jour du prochain départ, en secondes (une minute minimum).",
+        "de": "Wie oft die nächste Abfahrt aktualisiert wird, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de actualización de la próxima salida, en segundos (mínimo un minuto)."
       },
       "required": false,
       "default": 300,
@@ -85,95 +133,227 @@
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
+      "key": "test_feed",
+      "label": {
+        "en": "Test the timetable",
+        "fr": "Tester les horaires",
+        "de": "Fahrplan testen",
+        "es": "Probar los horarios"
+      },
+      "timeout_seconds": 60
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "departure_soon",
+      "label": {
+        "en": "Departure soon",
+        "fr": "Départ imminent",
+        "de": "Abfahrt bald",
+        "es": "Salida inminente"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The next Eurostar train of the route leaves within the configured delay.",
+        "fr": "Le prochain train Eurostar du trajet part dans le délai configuré.",
+        "de": "Der nächste Eurostar-Zug der Strecke fährt innerhalb der eingestellten Zeit ab.",
+        "es": "El próximo tren Eurostar del trayecto sale dentro del plazo configurado."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Route",
+            "fr": "Trajet",
+            "de": "Strecke",
+            "es": "Trayecto"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "train",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Train number",
+            "fr": "Numéro du train",
+            "de": "Zugnummer",
+            "es": "Número de tren"
+          }
+        },
+        {
+          "key": "origin",
+          "type": "string",
+          "label": {
+            "en": "Departure station",
+            "fr": "Gare de départ",
+            "de": "Abfahrtsbahnhof",
+            "es": "Estación de salida"
+          }
+        },
+        {
+          "key": "destination",
+          "type": "string",
+          "label": {
+            "en": "Terminus or arrival",
+            "fr": "Terminus ou arrivée",
+            "de": "Endstation oder Ankunft",
+            "es": "Destino o llegada"
+          }
+        },
+        {
+          "key": "departure_time",
+          "type": "string",
+          "label": {
+            "en": "Departure time",
+            "fr": "Heure de départ",
+            "de": "Abfahrtszeit",
+            "es": "Hora de salida"
+          }
+        },
+        {
+          "key": "minutes",
+          "type": "number",
+          "label": {
+            "en": "Minutes before departure",
+            "fr": "Minutes avant le départ",
+            "de": "Minuten bis zur Abfahrt",
+            "es": "Minutos para la salida"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "get_next_departure",
+      "label": {
+        "en": "Get the next departure",
+        "fr": "Lire le prochain départ",
+        "de": "Nächste Abfahrt abrufen",
+        "es": "Obtener la próxima salida"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Look up the next train of a route (the configured one by default).",
+        "fr": "Cherche le prochain train d’un trajet (celui configuré par défaut).",
+        "de": "Sucht den nächsten Zug einer Strecke (standardmäßig die eingestellte).",
+        "es": "Busca el próximo tren de un trayecto (el configurado por defecto)."
+      },
+      "timeout_seconds": 60,
       "fields": [
         {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
+          "key": "origin",
+          "type": "string",
+          "label": {
+            "en": "Departure station",
+            "fr": "Gare de départ",
+            "de": "Abfahrtsbahnhof",
+            "es": "Estación de salida"
+          },
+          "required": false
+        },
+        {
+          "key": "destination",
+          "type": "string",
+          "label": {
+            "en": "Arrival station",
+            "fr": "Gare d’arrivée",
+            "de": "Ankunftsbahnhof",
+            "es": "Estación de llegada"
+          },
+          "required": false
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "found",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Train found",
+            "fr": "Train trouvé",
+            "de": "Zug gefunden",
+            "es": "Tren encontrado"
+          }
+        },
+        {
+          "key": "train",
+          "type": "string",
+          "label": {
+            "en": "Train number",
+            "fr": "Numéro du train",
+            "de": "Zugnummer",
+            "es": "Número de tren"
+          }
+        },
+        {
+          "key": "departure_time",
+          "type": "string",
+          "label": {
+            "en": "Departure time",
+            "fr": "Heure de départ",
+            "de": "Abfahrtszeit",
+            "es": "Hora de salida"
+          }
+        },
+        {
+          "key": "minutes",
+          "type": "number",
+          "label": {
+            "en": "Minutes before departure",
+            "fr": "Minutes avant le départ",
+            "de": "Minuten bis zur Abfahrt",
+            "es": "Minutos para la salida"
+          }
+        }
+      ]
+    },
+    {
+      "key": "refresh_timetable",
+      "label": {
+        "en": "Refresh the timetable",
+        "fr": "Actualiser les horaires",
+        "de": "Fahrplan aktualisieren",
+        "es": "Actualizar los horarios"
+      },
+      "description": {
+        "en": "Download the Eurostar timetable again and refresh the next departure.",
+        "fr": "Retélécharge l’horaire Eurostar et actualise le prochain départ.",
+        "de": "Lädt den Eurostar-Fahrplan neu und aktualisiert die nächste Abfahrt.",
+        "es": "Vuelve a descargar el horario de Eurostar y actualiza la próxima salida."
+      },
+      "timeout_seconds": 60,
+      "outputs": [
+        {
+          "key": "refreshed",
+          "type": "boolean",
+          "label": {
+            "en": "Timetable refreshed",
+            "fr": "Horaires actualisés",
+            "de": "Fahrplan aktualisiert",
+            "es": "Horarios actualizados"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "next_departures",
+      "label": {
+        "en": "Next Eurostar trains",
+        "fr": "Prochains trains Eurostar",
+        "de": "Nächste Eurostar-Züge",
+        "es": "Próximos trenes Eurostar"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "The next departures of the configured route, with the minutes left.",
+        "fr": "Les prochains départs du trajet configuré, avec les minutes restantes.",
+        "de": "Die nächsten Abfahrten der eingestellten Strecke mit den verbleibenden Minuten.",
+        "es": "Las próximas salidas del trayecto configurado, con los minutos restantes."
+      },
+      "icon": "clock",
+      "action_timeout_seconds": 60
     }
   ]
 }

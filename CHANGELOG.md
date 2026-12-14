@@ -13,5 +13,12 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the Eurostar integration, created from the Gladys JavaScript template.
+- "Eurostar next departure" device (minutes before departure, next train text) built on Eurostar's open GTFS timetable, scheduled times only (no delays in the open data).
+- "Departure soon" scene trigger, "Get the next departure" and "Refresh the timetable" scene actions, "Next Eurostar trains" dashboard widget, "Test the timetable" action.
+- Manifest texts in English, French, German and Spanish; documentation in the same four languages; new cover.
+
+### Removed
+
+- The template's demo devices, weather provider, scenes and widget.
 
 [Unreleased]: https://github.com/gboulvin/gladys-eurostar/commits/main
