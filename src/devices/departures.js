@@ -26,14 +26,24 @@ const FEATURE = { MINUTES: 'minutes-until-departure', NEXT: 'next-departure' };
 // Trips already announced by the trigger, so one train fires one event.
 const announced = new Set();
 
+// One formatter per time zone, built once and reused: each holds native memory
+// the garbage collector does not see, so one per call grows the container's
+// memory.
+const timeFormatters = new Map();
+
 /** Format an instant as "HH:MM" in a time zone. */
 export function formatTime(epochMs, timeZone = 'Europe/Paris') {
-  return new Intl.DateTimeFormat('en-GB', {
-    timeZone,
-    hour: '2-digit',
-    minute: '2-digit',
-    hourCycle: 'h23',
-  }).format(new Date(epochMs));
+  let formatter = timeFormatters.get(timeZone);
+  if (!formatter) {
+    formatter = new Intl.DateTimeFormat('en-GB', {
+      timeZone,
+      hour: '2-digit',
+      minute: '2-digit',
+      hourCycle: 'h23',
+    });
+    timeFormatters.set(timeZone, formatter);
+  }
+  return formatter.format(new Date(epochMs));
 }
 
 export const departures = {
